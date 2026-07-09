@@ -17,7 +17,6 @@ fn main() {
     let number_err2 = bad_input.parse::<i32>()
         .expect(&format!("解析 '{}' 失败", bad_input));  */
 
-
     // 3. 将 expect 改为 match 处理 Result
     let result = bad_input.parse::<i32>();
     match result {
