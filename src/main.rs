@@ -33,9 +33,23 @@ fn main() {
     }
 
     // 如果想继续后续逻辑，可以在这里正常执行其他代码
-    println!("程序安全结束，没有 panic");
+    println!("Result部分程序安全结束，没有 panic");
 
 
 
+// Option 示例：从 Vec 中获取元素
+let vec = vec![10, 20, 30];
+let index = 5; // 超出范围，返回 None
+
+// 使用 match 安全处理
+match vec.get(index) {
+    Some(value) => println!("获取到值: {}", value),
+    None => eprintln!("索引 {} 超出范围，未获取到值", index),
+}
+
+// 对比：如果用 unwrap 会导致 panic
+// let value = vec.get(index).unwrap(); // 会 panic
+
+println!("Option部分程序安全结束，没有 panic");
 
 }
