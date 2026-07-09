@@ -3,15 +3,10 @@ fn main() {
     let good_input = "42";
     let bad_input = "hello";
 
-    // 1. 使用 unwrap() ----------
-    // 成功时正常工作
+    // 1. 使用 unwrap() ---------- 成功时正常工作
     let number_ok = good_input.parse::<i32>().unwrap();
     println!("unwrap 成功: {}", number_ok);
 
-    // 失败时 panic，默认信息不直观
-    // let number_err = bad_input.parse::<i32>().unwrap(); 
-    // 取消注释后运行会看到：
-    // thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: ParseIntError { kind: InvalidDigit }'
 
     // 2. 使用 expect() ----------   核心思想：用 expect()只是换了一种死法，真正健壮的代码应该处理错误而不是逃避。
     // 成功时与 unwrap 一样    失败时 panic，附带自定义消息 + 原始错误详情
@@ -23,8 +18,6 @@ fn main() {
         .expect(&format!("解析 '{}' 失败", bad_input));  */
 
 
-
-    
     // 3. 将 expect 改为 match 处理 Result
     let result = bad_input.parse::<i32>();
     match result {
@@ -47,8 +40,7 @@ match vec.get(index) {
     None => eprintln!("索引 {} 超出范围，未获取到值", index),
 }
 
-// 对比：如果用 unwrap 会导致 panic
-// let value = vec.get(index).unwrap(); // 会 panic
+// 对比：如果用 unwrap 会导致 panic  let value = vec.get(index).unwrap(); // 会 panic
 
 println!("Option部分程序安全结束，没有 panic");
 
